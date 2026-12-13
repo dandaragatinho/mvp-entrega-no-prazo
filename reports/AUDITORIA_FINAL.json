@@ -6,10 +6,10 @@
   "notebook_reproduces_same_model": true,
   "video_seconds": 90.0,
   "video_decoded_frames": 540,
-  "public_files": 104,
+  "public_files": 105,
   "pending": [
-    "Execução conferida no serviço remoto Colab",
     "Envio oficial pelo estudante"
   ],
-  "repository": "https://github.com/dandaragatinho/mvp-entrega-no-prazo"
+  "repository": "https://github.com/dandaragatinho/mvp-entrega-no-prazo",
+  "colab_execution_verified": true
 }

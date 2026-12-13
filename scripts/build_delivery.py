@@ -11,6 +11,21 @@ meta=json.loads((ROOT/'artifacts/metadata.json').read_text(encoding='utf-8'))
 minimum=json.loads((ROOT/'artifacts/acceptance.json').read_text(encoding='utf-8'))
 features=meta['features']
 tests=int(ET.parse(ROOT/'reports/pytest.xml').getroot().find('testsuite').attrib['tests'])
+colab_validation=ROOT/'reports/VALIDACAO_COLAB.json'
+if colab_validation.exists():
+    colab=json.loads(colab_validation.read_text(encoding='utf-8'))
+    assert colab['metadata']['model_sha256']==meta['model_sha256']
+    validation_text=('Execução completa confirmada no **Google Colab**, com Python '
+        +colab['metadata']['python']+' e scikit-learn '+colab['metadata']['sklearn']
+        +'. As 12 células de código terminaram sem erro. O modelo exportado teve o mesmo SHA-256 '
+        'do artefato servido pela API. Resultados e evidência: '
+        '[VALIDACAO_COLAB.json](reports/VALIDACAO_COLAB.json). Também houve execução local '
+        'independente com Python 3.12. As saídas locais do notebook foram preservadas; '
+        'o registro separado documenta a execução remota.')
+else:
+    validation_text=('Execução completa em kernel Python 3.12 isolado, com 12 células de código '
+        'e zero saídas de erro. A execução local compatível não equivale a execução remota '
+        'verificada. Se o Colab solicitar autenticação, entre na sua conta antes de executar.')
 schema={
     'uf_origem':{'type':'string','enum':'AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split()},
     'uf_destino':{'type':'string','enum':'AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split()},
@@ -74,7 +89,7 @@ Arquivo: **[notebooks/Entrega_no_Prazo.ipynb](notebooks/Entrega_no_Prazo.ipynb)*
 
 Use o [link direto do Colab](https://colab.research.google.com/github/dandaragatinho/mvp-entrega-no-prazo/blob/codex/mvp-entrega-no-prazo/notebooks/Entrega_no_Prazo.ipynb), ou em https://colab.research.google.com/ use **Arquivo > Fazer upload de notebook** e selecione esse arquivo. Em ambiente novo, execute todas as células. O notebook contém todo o código, baixa os dados por URL pública, instala as versões científicas e executa independentemente da aplicação. Saídas e gráficos reais estão preservados.
 
-**Validação realizada:** execução completa em kernel Python 3.12 isolado, com 12 células de código e zero saídas de erro. A execução local compatível não deve ser confundida com execução verificada no serviço remoto do Colab. Se o Colab solicitar autenticação ou permissão para executar, conclua essa etapa na sua conta antes de rodar todas as células.
+**Validação realizada:** {validation_text}
 
 ## Dados, alvo e divisão
 

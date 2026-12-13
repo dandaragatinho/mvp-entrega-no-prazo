@@ -6,7 +6,7 @@ https://pucrio.grupoa.education/plataforma/course/3385978/content/93285337
 | Requisito | Evidência do projeto | Estado |
 | --- | --- | --- |
 | Classificação com outra base | Olist; alvo atraso binário; não utiliza Iris ou diabetes | Implementado |
-| Carga por URL, execução independente | Notebook inclui download público, preparação e treinamento completos | Executado localmente em kernel isolado; conferir no serviço Colab |
+| Carga por URL, execução independente | Notebook inclui download público, preparação e treinamento completos | Execução integral confirmada no Google Colab e em kernel local isolado |
 | Python e Scikit-Learn | requirements.txt, imports e pipelines do notebook | Implementado |
 | Holdout | 20 mil pedidos históricos fora do treino e stress temporal de 17.435 pedidos | Implementado e limites explicados |
 | Normalização e padronização | MinMaxScaler e StandardScaler dentro da busca; árvore sem escala como controle | Implementado |
@@ -19,8 +19,8 @@ https://pucrio.grupoa.education/plataforma/course/3385978/content/93285337
 | Software seguro | Validação, minimização, CSP, logs, artefato confiável e reflexão | Documentado e testes aplicáveis executados |
 | Qualidade e organização | Módulos por responsabilidade, README, OpenAPI, dependências | Incluído |
 | Vídeo <= 3 minutos | video/demonstracao_mvp.mp4, 90 s, legendado | Produzido e inspecionado |
-| Repositório público GitHub | https://github.com/dandaragatinho/mvp-entrega-no-prazo | Conta escolhida; publicação autorizada |
-| Link direto para Colab | Disponível no README | Link preparado; execução remota ainda precisa ser conferida |
+| Repositório público GitHub | https://github.com/dandaragatinho/mvp-entrega-no-prazo | Publicado; acesso anônimo conferido |
+| Link direto para Colab | Disponível no README | Notebook aberto e executado integralmente no serviço |
 | Envio oficial | Link deve ser informado na atividade da plataforma | Não realizado; permanece com o estudante |
 
 ## Como interpretar o teste e seus limites

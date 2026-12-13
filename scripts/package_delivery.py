@@ -60,7 +60,9 @@ checks={'tests_passed':int(suite.attrib['tests']),'notebook_executed_code_cells'
         'notebook_reproduces_same_model':independent.exists(),'video_seconds':vmeta['duration'],
         'video_decoded_frames':count,'public_files':len(files),
         'repository':'https://github.com/dandaragatinho/mvp-entrega-no-prazo',
-        'pending':['Execução conferida no serviço remoto Colab','Envio oficial pelo estudante']}
+        'colab_execution_verified':(ROOT/'reports/VALIDACAO_COLAB.json').exists(),
+        'pending':(['Envio oficial pelo estudante'] if (ROOT/'reports/VALIDACAO_COLAB.json').exists()
+                   else ['Execução conferida no serviço remoto Colab','Envio oficial pelo estudante'])}
 (ROOT/'reports/AUDITORIA_FINAL.json').write_text(json.dumps(checks,ensure_ascii=False,indent=2),encoding='utf-8')
 destination=ROOT.parent/'MVP_ENTREGA_NO_PRAZO.zip'
 with zipfile.ZipFile(destination,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as archive:

@@ -1,0 +1,114 @@
+{
+  "service": "Google Colab",
+  "notebook_url": "https://colab.research.google.com/github/dandaragatinho/mvp-entrega-no-prazo/blob/codex/mvp-entrega-no-prazo/notebooks/Entrega_no_Prazo.ipynb?pli=1",
+  "status": "execução completa confirmada na interface",
+  "metadata": {
+    "name": "Entrega no Prazo",
+    "model_class": "LinearSVC",
+    "features": [
+      "uf_origem",
+      "uf_destino",
+      "valor_produto",
+      "valor_frete",
+      "prazo_dias",
+      "dia_semana"
+    ],
+    "seed": 42,
+    "cutoff": "2018-05-27",
+    "n_eligible": 86833,
+    "n_train_used": 16000,
+    "n_holdout": 20000,
+    "train_start": "2016-10-03 22:31:31",
+    "train_end": "2018-05-26 23:26:06",
+    "test_start": "2016-10-03 21:13:36",
+    "test_end": "2018-05-26 23:52:17",
+    "best_cv_f1": 0.24760587850549912,
+    "best_params": "{'classifier': LinearSVC(class_weight='balanced', max_iter=10000, random_state=42), 'classifier__C': 0.1, 'prepare__numeric__scale': MinMaxScaler()}",
+    "test_metrics": {
+      "n": 20000,
+      "prevalence": 0.0789,
+      "accuracy": 0.69635,
+      "balanced_accuracy": 0.6399017802459422,
+      "precision": 0.14342376646041569,
+      "recall": 0.5728770595690748,
+      "f1": 0.22941251110265196,
+      "average_precision": 0.16399421761614308,
+      "confusion_matrix": [
+        [
+          13023,
+          5399
+        ],
+        [
+          674,
+          904
+        ]
+      ]
+    },
+    "baseline_metrics": {
+      "n": 20000,
+      "prevalence": 0.0789,
+      "accuracy": 0.9211,
+      "balanced_accuracy": 0.5,
+      "precision": 0,
+      "recall": 0,
+      "f1": 0,
+      "average_precision": 0.0789,
+      "confusion_matrix": [
+        [
+          18422,
+          0
+        ],
+        [
+          1578,
+          0
+        ]
+      ]
+    },
+    "temporal_stress_metrics": {
+      "n": 17435,
+      "prevalence": 0.0364209922569544,
+      "accuracy": 0.6147404645827359,
+      "balanced_accuracy": 0.6546224690663667,
+      "precision": 0.06357634902411022,
+      "recall": 0.6976377952755906,
+      "f1": 0.11653294752071551,
+      "average_precision": 0.07735729340165036,
+      "confusion_matrix": [
+        [
+          10275,
+          6525
+        ],
+        [
+          192,
+          443
+        ]
+      ]
+    },
+    "evaluation_protocol": "Holdout aleatório do mesmo período, excluído do treino e da seleção; stress test adicional nos meses posteriores. Modelo e limites preservados após a primeira avaliação temporal reprovada.",
+    "acceptance_passed": true,
+    "training_seconds": 17.46,
+    "sklearn": "1.7.2",
+    "python": "3.13.18",
+    "model_sha256": "ce0aae2ba68da91dabcad281d2cea5e4d6d90ef023149d55f9f8c4c98b95f545",
+    "holdout_sha256": "5060ead0b9c0f063814110adf19d30931b0068b69a43b712b3e90de840e02430",
+    "scope": "Pedidos históricos Olist entregues, de um item; teste de referência no mesmo período do treino. Stress test temporal deve ser lido separadamente. Não representa pedidos cancelados, nunca entregues, múltiplos itens ou a operação logística atual."
+  },
+  "final_output": "Escolhido: LinearSVC; F1 CV=0.248.\nHoldout: F1=0.229, precisão=0.143, recall=0.573, balanced accuracy=0.640.\nBaseline sempre pontual: acurácia=0.921, F1=0.000.\nCritérios de aceitação: ATENDIDOS\nStress test temporal: {'n': 17435, 'prevalence': 0.0364209922569544, 'accuracy': 0.6147404645827359, 'balanced_accuracy': 0.6546224690663667, 'precision': 0.06357634902411022, 'recall': 0.6976377952755906, 'f1': 0.11653294752071551, 'average_precision': 0.07735729340165036, 'confusion_matrix': [[10275, 6525], [192, 443]]}\nLimitações: qualidade de referência medida no mesmo período do treino; stress test temporal reprovou F1; dados antigos; poucos atributos; seleção de pedidos entregues de um item; falsos positivos e negativos; ausência de validação externa atual.\nPróximos passos: dados atuais autorizados, avaliação por região, análise de custos, monitoramento e eventual calibração antes de usar probabilidades.\n",
+  "executed_code_cells": 12,
+  "observed_execution_counts": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "errors_observed": 0,
+  "csv_hash_note": "CSV remoto usa LF e referência local usa CRLF; dados e métricas coincidem, e o hash do modelo é idêntico."
+}

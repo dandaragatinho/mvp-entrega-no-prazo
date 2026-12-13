@@ -23,7 +23,7 @@ MVP de Engenharia de Software — Qualidade, Segurança e Sistemas Inteligentes.
 
 **Escopo:** pedidos históricos Olist entregues, com um item. Classe 1 = entrega em dia posterior ao prometido; classe 0 = no dia ou antes. Não prevê número de dias de atraso, não consulta transportadoras e não garante pontualidade. A análise não cobre compras canceladas ou nunca entregues.
 
-**Como executar:** no Colab, use um ambiente novo com Python 3.12 e `Ambiente de execução > Executar tudo`. O notebook baixa os dados por URL pública e não depende da API, de Drive privado, de login no Kaggle ou dos outros arquivos do projeto. Saídas são geradas em `saida_mvp/`. O tempo depende do ambiente; a busca usa uma tarefa por vez e uma subamostra de treino.''')
+**Como executar:** no Colab, use um ambiente novo com Python 3.12 ou 3.13 e `Ambiente de execução > Executar tudo`. O notebook baixa os dados por URL pública e não depende da API, de Drive privado, de login no Kaggle ou dos outros arquivos do projeto. Saídas são geradas em `saida_mvp/`. O tempo depende do ambiente; a busca usa uma tarefa por vez e uma subamostra de treino.''')
 md('''## 1. Ambiente e reprodutibilidade
 Fixamos versões para exportar uma pipeline que possa ser carregada pelo backend. A instalação ocorre antes das importações de bibliotecas científicas. Semente 42 torna a subamostra e os estimadores reprodutíveis. Pequenas diferenças numéricas entre plataformas ainda podem ocorrer.''')
 code('%pip -q install numpy==2.2.6 pandas==2.2.3 scipy==1.15.3 scikit-learn==1.7.2 joblib==1.5.2 matplotlib==3.10.6')
