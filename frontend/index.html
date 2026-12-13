@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Uma estimativa acadêmica de atraso em compras online, baseada no histórico de pedidos da Olist.">
+  <title>Entrega no Prazo | Seu pedido, com mais contexto</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="header wrap"><a class="brand" href="/" aria-label="Entrega no Prazo, início"><span class="brand-icon" aria-hidden="true">↗</span> Entrega<span class="brand-light">noPrazo</span></a><span class="badge">PROJETO ACADÊMICO · PUC-RIO</span></header>
+  <main class="wrap">
+    <section class="intro"><div><p class="eyebrow">MAIS CONTEXTO PARA SUA COMPRA</p><h1>Seu pedido tem<br>cara de <span>atraso?</span></h1><p class="lead">Conte um pouco sobre a compra. Nosso modelo analisa o histórico e ajuda você a olhar para o prazo com mais atenção.</p></div><div class="route" aria-hidden="true"><span class="route-point">□</span><span class="route-dash"></span><span class="route-point end">⌂</span><small>DA LOJA ATÉ VOCÊ</small></div></section>
+    <div class="workspace">
+      <section class="card form-card" aria-labelledby="form-title"><div class="section-heading"><span class="step">01</span><div><h2 id="form-title">Detalhes da compra</h2><p>Sem nome, endereço ou código de rastreio.</p></div></div>
+        <form id="prediction-form">
+          <div class="grid"><div class="field"><label for="uf_origem">Estado de origem</label><select id="uf_origem" name="uf_origem" required><option value="">Selecione</option></select><small>Estado do vendedor</small></div><div class="field"><label for="uf_destino">Estado de destino</label><select id="uf_destino" name="uf_destino" required><option value="">Selecione</option></select><small>Estado de quem recebe</small></div></div>
+          <div class="grid"><div class="field"><label for="valor_produto">Valor do produto (R$)</label><input id="valor_produto" name="valor_produto" type="number" min="0.01" max="50000" step="0.01" placeholder="150,00" required></div><div class="field"><label for="valor_frete">Valor do frete (R$)</label><input id="valor_frete" name="valor_frete" type="number" min="0" max="10000" step="0.01" placeholder="25,00" required></div></div>
+          <div class="grid"><div class="field"><label for="prazo_dias">Prazo prometido (dias)</label><input id="prazo_dias" name="prazo_dias" type="number" min="1" max="120" step="1" placeholder="12" required><small>Dias corridos desde a compra</small></div><div class="field"><label for="dia_semana">Dia da compra</label><select id="dia_semana" name="dia_semana" required><option value="">Selecione</option><option value="0">Segunda-feira</option><option value="1">Terça-feira</option><option value="2">Quarta-feira</option><option value="3">Quinta-feira</option><option value="4">Sexta-feira</option><option value="5">Sábado</option><option value="6">Domingo</option></select></div></div>
+          <button class="primary" id="submit" type="submit">Analisar entrega <span aria-hidden="true">↗</span></button>
+          <p id="form-error" class="error" role="alert" hidden></p>
+          <div class="examples"><span>Quer experimentar?</span><button type="button" id="example-0">Exemplo 1</button><button type="button" id="example-1">Exemplo 2</button><button type="reset" id="clear">Limpar</button></div>
+        </form>
+      </section>
+      <section class="card result-card" aria-labelledby="result-heading"><div class="section-heading"><span class="step">02</span><div><h2 id="result-heading">Uma leitura do seu prazo</h2><p>O resultado da análise aparece aqui.</p></div></div>
+        <div id="result" class="result-body" aria-live="polite" aria-atomic="true"><span class="result-icon" aria-hidden="true">□</span><p class="eyebrow" id="result-status">TUDO PRONTO PARA COMEÇAR</p><h3 id="result-title">Vamos olhar<br>para essa entrega?</h3><p id="result-message">Preencha os detalhes ao lado e envie para analisar.</p></div>
+        <div class="notice"><span aria-hidden="true">i</span><p>Modelo exploratório, com muitos alertas incorretos. Usa pedidos históricos de um item da Olist. Apenas para estudo: não acompanha encomendas nem garante a entrega.</p></div>
+      </section>
+    </div>
+    <section class="how"><div><span>01 / INFORME</span><p>Características que você conhece no momento da compra.</p></div><div><span>02 / ANALISE</span><p>Um modelo treinado compara padrões do histórico de entregas.</p></div><div><span>03 / INTERPRETE</span><p>Use o resultado como contexto e acompanhe o prazo da loja.</p></div></section>
+  </main><footer class="wrap footer"><span>Entrega no Prazo · MVP de Engenharia de Software</span><span>Dados históricos Olist · 2016–2018</span></footer>
+</body>
+</html>

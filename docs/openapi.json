@@ -1,0 +1,184 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Entrega no Prazo",
+    "version": "1.0.0",
+    "description": "Classificação acadêmica de atraso; não é rastreamento nem garantia."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:5000"
+    }
+  ],
+  "paths": {
+    "/api/predict": {
+      "post": {
+        "summary": "Classificar um pedido de um item",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "uf_origem",
+                  "uf_destino",
+                  "valor_produto",
+                  "valor_frete",
+                  "prazo_dias",
+                  "dia_semana"
+                ],
+                "properties": {
+                  "uf_origem": {
+                    "type": "string",
+                    "enum": [
+                      "AC",
+                      "AL",
+                      "AP",
+                      "AM",
+                      "BA",
+                      "CE",
+                      "DF",
+                      "ES",
+                      "GO",
+                      "MA",
+                      "MT",
+                      "MS",
+                      "MG",
+                      "PA",
+                      "PB",
+                      "PR",
+                      "PE",
+                      "PI",
+                      "RJ",
+                      "RN",
+                      "RS",
+                      "RO",
+                      "RR",
+                      "SC",
+                      "SP",
+                      "SE",
+                      "TO"
+                    ]
+                  },
+                  "uf_destino": {
+                    "type": "string",
+                    "enum": [
+                      "AC",
+                      "AL",
+                      "AP",
+                      "AM",
+                      "BA",
+                      "CE",
+                      "DF",
+                      "ES",
+                      "GO",
+                      "MA",
+                      "MT",
+                      "MS",
+                      "MG",
+                      "PA",
+                      "PB",
+                      "PR",
+                      "PE",
+                      "PI",
+                      "RJ",
+                      "RN",
+                      "RS",
+                      "RO",
+                      "RR",
+                      "SC",
+                      "SP",
+                      "SE",
+                      "TO"
+                    ]
+                  },
+                  "valor_produto": {
+                    "type": "number",
+                    "minimum": 0.01,
+                    "maximum": 50000
+                  },
+                  "valor_frete": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 10000
+                  },
+                  "prazo_dias": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 120
+                  },
+                  "dia_semana": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 6,
+                    "description": "Segunda=0; domingo=6"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Classe 0 ou 1 e explicação textual",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "classe": {
+                      "type": "integer",
+                      "enum": [
+                        0,
+                        1
+                      ]
+                    },
+                    "resultado": {
+                      "type": "string"
+                    },
+                    "mensagem": {
+                      "type": "string"
+                    },
+                    "aviso": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "JSON malformado"
+          },
+          "403": {
+            "description": "Origem rejeitada"
+          },
+          "413": {
+            "description": "Corpo excede 4 KiB"
+          },
+          "415": {
+            "description": "Formato não JSON"
+          },
+          "422": {
+            "description": "Dados inválidos"
+          },
+          "503": {
+            "description": "Falha de inferência"
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "summary": "Estado da aplicação e do modelo",
+        "responses": {
+          "200": {
+            "description": "Modelo carregado"
+          }
+        }
+      }
+    }
+  }
+}

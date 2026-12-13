@@ -1,0 +1,15 @@
+{
+  "tests_passed": 26,
+  "notebook_executed_code_cells": 12,
+  "notebook_errors": 0,
+  "model_identical_to_first_evaluation": true,
+  "notebook_reproduces_same_model": true,
+  "video_seconds": 90.0,
+  "video_decoded_frames": 540,
+  "public_files": 104,
+  "pending": [
+    "Execução conferida no serviço remoto Colab",
+    "Envio oficial pelo estudante"
+  ],
+  "repository": "https://github.com/dandaragatinho/mvp-entrega-no-prazo"
+}

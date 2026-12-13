@@ -1,0 +1,20 @@
+[
+  {
+    "uf_origem": "SP",
+    "uf_destino": "RS",
+    "valor_produto": 36.49,
+    "valor_frete": 17.24,
+    "prazo_dias": 57,
+    "dia_semana": 0,
+    "classe_prevista": 0
+  },
+  {
+    "uf_origem": "SP",
+    "uf_destino": "ES",
+    "valor_produto": 689.99,
+    "valor_frete": 93.23,
+    "prazo_dias": 59,
+    "dia_semana": 5,
+    "classe_prevista": 1
+  }
+]

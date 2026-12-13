@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:10,000
+Uma compra. Um prazo. Uma estimativa. Entrega no Prazo é um MVP acadêmico que classifica possível atraso em compras online. Não consulta transportadoras nem garante a entrega.
+
+2
+00:00:10,000 --> 00:00:20,000
+Dados disponíveis na compra Base pública Olist. Seis entradas: origem, destino, preço, frete, prazo em dias e dia da compra. A entrega real cria o alvo e nunca é uma entrada.
+
+3
+00:00:20,000 --> 00:00:50,000
+Aplicação real, do formulário ao modelo O formulário envia JSON ao Flask. O backend valida os dados e carrega a pipeline salva. As duas respostas exibidas foram obtidas por chamadas reais à API.
+
+4
+00:00:50,000 --> 00:01:05,000
+Qualidade verificada com PyTest O teste usa o mesmo modelo da API e mede F1, recall e balanced accuracy. Um modelo que sempre prevê pontualidade é rejeitado. Os 26 testes passaram.
+
+5
+00:01:05,000 --> 00:01:20,000
+Limitação que precisa ficar clara Há muitos falsos alertas. O teste dos meses posteriores reprovou o piso de F1. O modelo e os limites foram preservados. Esta é uma demonstração acadêmica, sem validação para uso logístico real.
+
+6
+00:01:20,000 --> 00:01:30,000
+Tudo organizado para reproduzir Notebook independente para Colab, quatro algoritmos comparados, modelo exportado, API, interface, testes e instruções no README. Revise os arquivos e os limites antes da apresentação.
