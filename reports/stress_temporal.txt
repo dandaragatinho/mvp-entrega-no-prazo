@@ -1,0 +1,9 @@
+Fonte Olist obtida: {'olist_orders_dataset.csv': 17654914, 'olist_order_items_dataset.csv': 15438671, 'olist_customers_dataset.csv': 9033957, 'olist_sellers_dataset.csv': 174703}
+Stress test temporal: {'f1': 0.11653294752071551, 'recall': 0.6976377952755906, 'balanced_accuracy': 0.6546224690663667}
+Traceback (most recent call last):
+  File "{pasta_local_do_projeto}\scripts\check_temporal_quality.py", line 20, in <module>
+    enforce(metrics,minimum)
+  File "{pasta_local_do_projeto}\backend\quality.py", line 12, in enforce
+    assert metrics[name]>=limit, f'{name}={metrics[name]:.4f} abaixo do mínimo {limit:.4f}'
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError: f1=0.1165 abaixo do mínimo 0.2000

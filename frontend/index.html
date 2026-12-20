@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Uma estimativa acadêmica de atraso em compras online, baseada no histórico de pedidos da Olist.">
+  <title>Entrega no Prazo | Consulta</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+        <path d="M3 10 18 2l15 8v16l-15 8-15-8zM3 10l15 8 15-8M18 18v16M11 6l15 8v7"/>
+      </svg>
+      <h1>Entrega no Prazo</h1>
+    </header>
+    <section aria-labelledby="form-title">
+      <div class="toolbar">
+        <h2 id="form-title">Dados da compra</h2>
+        <div class="examples">
+          <button type="button" id="example-0">Exemplo 1</button>
+          <button type="button" id="example-1">Exemplo 2</button>
+        </div>
+      </div>
+      <form id="prediction-form">
+        <div class="grid">
+          <div class="field">
+            <label for="uf_origem">Estado de origem</label>
+            <select id="uf_origem" name="uf_origem" required>
+              <option value="">Selecione</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="uf_destino">Estado de destino</label>
+            <select id="uf_destino" name="uf_destino" required>
+              <option value="">Selecione</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid">
+          <div class="field">
+            <label for="valor_produto">Valor do produto (R$)</label>
+            <input id="valor_produto" name="valor_produto" type="number" min="0.01" max="50000" step="0.01" placeholder="150,00" required>
+          </div>
+          <div class="field">
+            <label for="valor_frete">Frete (R$)</label>
+            <input id="valor_frete" name="valor_frete" type="number" min="0" max="10000" step="0.01" placeholder="25,00" required>
+          </div>
+        </div>
+        <div class="grid">
+          <div class="field">
+            <label for="prazo_dias">Prazo em dias corridos</label>
+            <input id="prazo_dias" name="prazo_dias" type="number" min="1" max="120" step="1" placeholder="12" required>
+          </div>
+          <div class="field">
+            <label for="dia_semana">Dia da compra</label>
+            <select id="dia_semana" name="dia_semana" required>
+              <option value="">Selecione</option>
+              <option value="0">Segunda-feira</option>
+              <option value="1">Terça-feira</option>
+              <option value="2">Quarta-feira</option>
+              <option value="3">Quinta-feira</option>
+              <option value="4">Sexta-feira</option>
+              <option value="5">Sábado</option>
+              <option value="6">Domingo</option>
+            </select>
+          </div>
+        </div>
+        <div class="actions">
+          <button id="submit" type="submit">Analisar entrega</button>
+          <button id="clear" type="reset">Limpar</button>
+        </div>
+        <p id="form-error" role="alert" hidden></p>
+        <div aria-live="polite" aria-atomic="true">
+          <div id="result" hidden>
+            <span class="result-icon" aria-hidden="true"></span>
+            <div>
+              <h3 id="result-title"></h3>
+              <p id="result-message"></p>
+            </div>
+          </div>
+        </div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

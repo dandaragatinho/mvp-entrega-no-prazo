@@ -1,0 +1,54 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #f4f6f9;
+  color: #172b43;
+  font: 16px/1.4 "Segoe UI", sans-serif;
+}
+main { width: min(780px, 94%); margin: 4vh auto; }
+header, .toolbar, .examples, .actions, #result { display: flex; align-items: center; gap: 12px; }
+header { margin-bottom: 22px; }
+svg { color: #087569; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: 26px; letter-spacing: -.8px; }
+h2, h3 { font-size: 20px; }
+section {
+  padding: 26px 34px;
+  background: white;
+  border-radius: 18px;
+  box-shadow: 0 4px 22px #152d4d0a;
+  border: 1px solid #dfe5ec;
+}
+.toolbar { justify-content: space-between; flex-wrap: wrap; margin-bottom: 20px; }
+.examples { gap: 6px; }
+button, input, select { font: inherit; border-radius: 8px; }
+button { border: 0; background: #eef3f9; color: #20466b; padding: 9px 14px; font-weight: 600; cursor: pointer; }
+.examples button { font-size: 14px; }
+button:hover { background: #dbe6f2; }
+:focus-visible { outline: 3px solid #267acc; outline-offset: 2px; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-bottom: 16px; }
+label { display: block; font-size: 15px; font-weight: 600; margin-bottom: 5px; }
+select, input { width: 100%; height: 44px; background: white; color: inherit; border: 1px solid #b9c7d5; padding: 0 12px; }
+.actions { margin-top: 24px; }
+.actions button { height: 46px; }
+#submit { background: #006f64; color: white; flex: 1; }
+#submit:hover { background: #005950; }
+#submit:disabled { opacity: .7; cursor: wait; }
+#clear { padding-inline: 24px; }
+#result { margin-top: 18px; padding: 12px 18px; border-radius: 10px; }
+#result[hidden] { display: none; }
+.success { color: #006354; background: #e4f7ef; }
+.warning { color: #853b08; background: #fff0d7; }
+.result-icon { font-size: 23px; font-weight: 700; text-align: center; width: 30px; }
+#result-message { font-size: 15px; }
+#form-error { margin-top: 12px; color: #a21a29; }
+@media (max-width: 580px) {
+  main { margin: 18px auto; }
+  section { padding: 18px 14px; }
+  header { margin-bottom: 16px; }
+  .grid { gap: 12px; grid-template-columns: 1fr; margin-bottom: 12px; }
+  button { min-height: 44px; }
+  #clear { padding-inline: 12px; }
+  #result { padding: 12px 8px; gap: 5px; }
+  h3 { font-size: 18px; }
+}

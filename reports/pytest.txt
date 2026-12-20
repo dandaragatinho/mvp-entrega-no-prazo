@@ -1,0 +1,41 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\danda\Documents\ChatGPT\ESTUDO P�S\MVP_ENTREGA_NO_PRAZO\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\danda\Documents\ChatGPT\ESTUDO P�S\MVP_ENTREGA_NO_PRAZO
+configfile: pytest.ini
+testpaths: tests
+plugins: platformdirs-4.14.10
+collecting ... collected 26 items
+
+tests/test_api.py::test_prediction_uses_loaded_artifact PASSED
+tests/test_api.py::test_invalid_inputs_never_produce_prediction[uf_origem-XX] PASSED
+tests/test_api.py::test_invalid_inputs_never_produce_prediction[uf_destino-<script>] PASSED
+tests/test_api.py::test_invalid_inputs_never_produce_prediction[valor_produto--10] PASSED
+tests/test_api.py::test_invalid_inputs_never_produce_prediction[valor_frete--1] PASSED
+tests/test_api.py::test_invalid_inputs_never_produce_prediction[prazo_dias-0] PASSED
+tests/test_api.py::test_invalid_inputs_never_produce_prediction[prazo_dias-1.5] PASSED
+tests/test_api.py::test_invalid_inputs_never_produce_prediction[dia_semana-7] PASSED
+tests/test_api.py::test_invalid_inputs_never_produce_prediction[dia_semana-True] PASSED
+tests/test_api.py::test_invalid_inputs_never_produce_prediction[valor_produto-150] PASSED
+tests/test_api.py::test_invalid_inputs_never_produce_prediction[valor_frete-None] PASSED
+tests/test_api.py::test_invalid_inputs_never_produce_prediction[valor_produto-nan] PASSED
+tests/test_api.py::test_invalid_inputs_never_produce_prediction[valor_frete-inf] PASSED
+tests/test_api.py::test_missing_field PASSED
+tests/test_api.py::test_unknown_field PASSED
+tests/test_api.py::test_rejects_non_json PASSED
+tests/test_api.py::test_malformed_json PASSED
+tests/test_api.py::test_cross_origin_rejected PASSED
+tests/test_api.py::test_body_size_limited PASSED
+tests/test_api.py::test_security_headers_and_health PASSED
+tests/test_api.py::test_unknown_route_is_json_without_traceback PASSED
+tests/test_api.py::test_inference_failure_does_not_fake_success PASSED
+tests/test_api.py::test_frontend_and_examples_exist PASSED
+tests/test_api.py::test_openapi_documents_actual_input_contract PASSED
+tests/test_model_performance.py::test_exported_model_meets_predictive_requirements 
+M�tricas do artefato servido: {'f1': 0.22941251110265196, 'recall': 0.5728770595690748, 'balanced_accuracy': 0.6399017802459422}
+M�nimos congelados: {'f1': 0.2, 'recall': 0.3, 'balanced_accuracy': 0.55}
+PASSED
+tests/test_model_performance.py::test_quality_gate_rejects_majority_only_replacement PASSED
+
+- generated xml file: C:\Users\danda\Documents\ChatGPT\ESTUDO P�S\MVP_ENTREGA_NO_PRAZO\reports\pytest.xml -
+============================= 26 passed in 0.23s ==============================
